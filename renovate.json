@@ -1,4 +1,11 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>xxczaki/renovate-config", "customManagers:biomeVersions"]
+	"extends": ["github>xxczaki/renovate-config", "customManagers:biomeVersions"],
+	"packageRules": [
+		{
+			"description": "No tests run on pull requests, so merge updates by hand",
+			"matchUpdateTypes": ["minor", "patch", "lockFileMaintenance"],
+			"automerge": false
+		}
+	]
 }
